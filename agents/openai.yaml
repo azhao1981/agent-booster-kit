@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent 增强套件"
+  short_description: "查找并检查可增强 Agent 的工具"
+  default_prompt: "Use $agent-booster-kit to find and check an AI Skill, MCP server, plugin, or connector that can enhance my agent."
+policy:
+  allow_implicit_invocation: true

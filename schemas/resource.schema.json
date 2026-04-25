@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Booster Kit Resource",
+  "type": "object",
+  "required": ["name", "type"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["skill", "mcp_server", "plugin", "extension", "connector", "directory", "package", "unknown"]
+    },
+    "summary": { "type": "string" },
+    "homepage": { "type": "string" },
+    "source_url": { "type": "string" },
+    "registry_url": { "type": "string" },
+    "publisher": { "type": "string" },
+    "hosts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["cli", "marketplace", "mcp_config", "docker", "npm", "pypi", "uvx", "manual", "hosted", "unknown"]
+        },
+        "command": { "type": "string" },
+        "config": { "type": "string" }
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["official", "verified", "community", "unknown"]
+        },
+        "open_source": { "type": ["boolean", "null"] },
+        "license": { "type": "string" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "unknown"]
+        },
+        "needs_api_key": { "type": ["boolean", "null"] },
+        "accesses_filesystem": { "type": ["boolean", "null"] },
+        "executes_code": { "type": ["boolean", "null"] },
+        "external_domains": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["L0", "L1", "L2", "L3", "L4", "L5", "not_checked"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_checked", "metadata_checked", "install_plan_checked", "install_checked", "smoke_tested", "failed"]
+        },
+        "checked_at": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["recommended", "usable_with_warnings", "watchlist", "reject", "unknown"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  }
+}
